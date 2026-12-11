@@ -1,0 +1,177 @@
+Dec  7 02:11:00 srv01 sshd[5012]: Accepted publickey for razvan from 10.0.0.12 port 49012 ssh2
+Dec  7 02:15:00 srv01 sshd[9935]: Accepted publickey for razvan from 10.0.0.20 port 43358 ssh2
+Dec  7 02:17:00 srv01 sshd[1488]: Accepted publickey for deploy from 10.0.0.15 port 41041 ssh2
+Dec  7 02:19:00 srv01 sshd[1434]: Accepted publickey for razvan from 10.0.0.12 port 56559 ssh2
+Dec  7 02:28:00 srv01 sshd[7873]: Accepted publickey for razvan from 10.0.0.20 port 57856 ssh2
+Dec  7 02:32:00 srv01 sshd[1106]: Accepted publickey for fabi from 10.0.0.20 port 49115 ssh2
+Dec  7 02:45:00 srv01 sshd[6574]: Accepted publickey for razvan from 10.0.0.20 port 53848 ssh2
+Dec  7 02:50:00 srv01 sshd[2674]: Accepted publickey for razvan from 10.0.0.12 port 51029 ssh2
+Dec  7 02:52:00 srv01 sshd[6635]: Accepted publickey for fabi from 10.0.0.12 port 51763 ssh2
+Dec  7 03:00:02 srv01 sshd[7118]: Failed password for invalid user test from 203.0.113.45 port 53074 ssh2
+Dec  7 03:00:06 srv01 sshd[2982]: Failed password for invalid user ubuntu from 203.0.113.45 port 54794 ssh2
+Dec  7 03:00:08 srv01 sshd[6539]: Failed password for invalid user admin from 203.0.113.45 port 42098 ssh2
+Dec  7 03:00:09 srv01 sshd[4770]: Failed password for invalid user ubuntu from 203.0.113.45 port 58150 ssh2
+Dec  7 03:00:11 srv01 sshd[1964]: Failed password for invalid user root from 203.0.113.45 port 42326 ssh2
+Dec  7 03:00:13 srv01 sshd[6413]: Failed password for invalid user root from 203.0.113.45 port 41029 ssh2
+Dec  7 03:00:14 srv01 sshd[5562]: Failed password for invalid user ubuntu from 203.0.113.45 port 47798 ssh2
+Dec  7 03:00:18 srv01 sshd[3167]: Failed password for invalid user admin from 203.0.113.45 port 57669 ssh2
+Dec  7 03:00:22 srv01 sshd[7669]: Failed password for invalid user admin from 203.0.113.45 port 55498 ssh2
+Dec  7 03:00:24 srv01 sshd[8062]: Failed password for invalid user root from 203.0.113.45 port 43176 ssh2
+Dec  7 03:00:27 srv01 sshd[8651]: Failed password for invalid user oracle from 203.0.113.45 port 53470 ssh2
+Dec  7 03:00:28 srv01 sshd[7596]: Failed password for invalid user root from 203.0.113.45 port 41986 ssh2
+Dec  7 03:00:31 srv01 sshd[4139]: Failed password for invalid user root from 203.0.113.45 port 48147 ssh2
+Dec  7 03:00:33 srv01 sshd[3296]: Failed password for invalid user ubuntu from 203.0.113.45 port 54700 ssh2
+Dec  7 03:00:37 srv01 sshd[8579]: Failed password for invalid user admin from 203.0.113.45 port 49127 ssh2
+Dec  7 03:00:39 srv01 sshd[2604]: Failed password for invalid user root from 203.0.113.45 port 54520 ssh2
+Dec  7 03:00:40 srv01 sshd[2528]: Failed password for invalid user ubuntu from 203.0.113.45 port 40483 ssh2
+Dec  7 03:00:42 srv01 sshd[8956]: Failed password for invalid user admin from 203.0.113.45 port 53317 ssh2
+Dec  7 03:00:46 srv01 sshd[1960]: Failed password for invalid user admin from 203.0.113.45 port 53141 ssh2
+Dec  7 03:00:48 srv01 sshd[7396]: Failed password for invalid user oracle from 203.0.113.45 port 40070 ssh2
+Dec  7 03:00:51 srv01 sshd[7930]: Failed password for invalid user oracle from 203.0.113.45 port 49347 ssh2
+Dec  7 03:00:55 srv01 sshd[5861]: Failed password for invalid user admin from 203.0.113.45 port 46222 ssh2
+Dec  7 03:00:57 srv01 sshd[9883]: Failed password for invalid user root from 203.0.113.45 port 58978 ssh2
+Dec  7 03:00:58 srv01 sshd[1821]: Failed password for invalid user test from 203.0.113.45 port 41873 ssh2
+Dec  7 03:01:02 srv01 sshd[3579]: Failed password for invalid user ubuntu from 203.0.113.45 port 57403 ssh2
+Dec  7 03:01:03 srv01 sshd[4044]: Failed password for invalid user ubuntu from 203.0.113.45 port 42625 ssh2
+Dec  7 03:01:04 srv01 sshd[4853]: Failed password for invalid user ubuntu from 203.0.113.45 port 42226 ssh2
+Dec  7 03:01:08 srv01 sshd[5033]: Failed password for invalid user root from 203.0.113.45 port 58667 ssh2
+Dec  7 03:01:09 srv01 sshd[7868]: Failed password for invalid user ubuntu from 203.0.113.45 port 42686 ssh2
+Dec  7 03:01:12 srv01 sshd[6147]: Failed password for invalid user test from 203.0.113.45 port 46693 ssh2
+Dec  7 03:01:14 srv01 sshd[3144]: Failed password for invalid user test from 203.0.113.45 port 52969 ssh2
+Dec  7 03:01:17 srv01 sshd[2188]: Failed password for invalid user oracle from 203.0.113.45 port 50360 ssh2
+Dec  7 03:01:18 srv01 sshd[2638]: Failed password for invalid user oracle from 203.0.113.45 port 58448 ssh2
+Dec  7 03:01:19 srv01 sshd[9288]: Failed password for invalid user ubuntu from 203.0.113.45 port 46984 ssh2
+Dec  7 03:01:22 srv01 sshd[2127]: Failed password for invalid user admin from 203.0.113.45 port 51436 ssh2
+Dec  7 03:01:24 srv01 sshd[3584]: Failed password for invalid user test from 203.0.113.45 port 49338 ssh2
+Dec  7 03:01:28 srv01 sshd[9666]: Failed password for invalid user ubuntu from 203.0.113.45 port 49912 ssh2
+Dec  7 03:01:29 srv01 sshd[2697]: Failed password for invalid user ubuntu from 203.0.113.45 port 49810 ssh2
+Dec  7 03:01:31 srv01 sshd[2753]: Failed password for invalid user test from 203.0.113.45 port 43782 ssh2
+Dec  7 03:01:33 srv01 sshd[4450]: Failed password for invalid user test from 203.0.113.45 port 49232 ssh2
+Dec  7 03:01:36 srv01 sshd[9280]: Failed password for invalid user admin from 203.0.113.45 port 48650 ssh2
+Dec  7 03:01:40 srv01 sshd[2512]: Failed password for invalid user test from 203.0.113.45 port 41664 ssh2
+Dec  7 03:01:44 srv01 sshd[1058]: Failed password for invalid user test from 203.0.113.45 port 41444 ssh2
+Dec  7 03:01:47 srv01 sshd[3647]: Failed password for invalid user admin from 203.0.113.45 port 48583 ssh2
+Dec  7 03:01:51 srv01 sshd[1158]: Failed password for invalid user ubuntu from 203.0.113.45 port 54014 ssh2
+Dec  7 03:01:52 srv01 sshd[9938]: Failed password for invalid user root from 203.0.113.45 port 44884 ssh2
+Dec  7 03:01:53 srv01 sshd[3426]: Failed password for invalid user test from 203.0.113.45 port 59087 ssh2
+Dec  7 03:01:57 srv01 sshd[6050]: Failed password for invalid user admin from 203.0.113.45 port 41370 ssh2
+Dec  7 03:02:00 srv01 sshd[9785]: Accepted publickey for fabi from 10.0.0.12 port 55054 ssh2
+Dec  7 03:02:00 srv01 sshd[4441]: Failed password for invalid user root from 203.0.113.45 port 51724 ssh2
+Dec  7 03:02:02 srv01 sshd[7658]: Failed password for invalid user root from 203.0.113.45 port 51589 ssh2
+Dec  7 03:02:04 srv01 sshd[3900]: Failed password for invalid user admin from 203.0.113.45 port 45324 ssh2
+Dec  7 03:02:08 srv01 sshd[6442]: Failed password for invalid user root from 203.0.113.45 port 45877 ssh2
+Dec  7 03:02:12 srv01 sshd[3608]: Failed password for invalid user admin from 203.0.113.45 port 48742 ssh2
+Dec  7 03:02:13 srv01 sshd[8711]: Failed password for invalid user oracle from 203.0.113.45 port 41268 ssh2
+Dec  7 03:02:15 srv01 sshd[6728]: Failed password for invalid user admin from 203.0.113.45 port 55083 ssh2
+Dec  7 03:02:18 srv01 sshd[1387]: Failed password for invalid user admin from 203.0.113.45 port 47304 ssh2
+Dec  7 03:02:20 srv01 sshd[5564]: Failed password for invalid user oracle from 203.0.113.45 port 50756 ssh2
+Dec  7 03:02:21 srv01 sshd[9346]: Failed password for invalid user test from 203.0.113.45 port 51506 ssh2
+Dec  7 03:02:25 srv01 sshd[1452]: Failed password for invalid user ubuntu from 203.0.113.45 port 50851 ssh2
+Dec  7 03:02:26 srv01 sshd[5349]: Failed password for invalid user test from 203.0.113.45 port 45851 ssh2
+Dec  7 03:02:27 srv01 sshd[8119]: Failed password for invalid user root from 203.0.113.45 port 59548 ssh2
+Dec  7 03:02:30 srv01 sshd[9379]: Failed password for invalid user test from 203.0.113.45 port 54299 ssh2
+Dec  7 03:02:31 srv01 sshd[4114]: Failed password for invalid user oracle from 203.0.113.45 port 58893 ssh2
+Dec  7 03:02:34 srv01 sshd[1027]: Failed password for invalid user root from 203.0.113.45 port 54288 ssh2
+Dec  7 03:02:36 srv01 sshd[2146]: Failed password for invalid user test from 203.0.113.45 port 54132 ssh2
+Dec  7 03:02:39 srv01 sshd[3041]: Failed password for invalid user ubuntu from 203.0.113.45 port 50286 ssh2
+Dec  7 03:02:42 srv01 sshd[7691]: Failed password for invalid user ubuntu from 203.0.113.45 port 50134 ssh2
+Dec  7 03:02:45 srv01 sshd[3085]: Failed password for invalid user oracle from 203.0.113.45 port 49688 ssh2
+Dec  7 03:02:47 srv01 sshd[3851]: Failed password for invalid user oracle from 203.0.113.45 port 52423 ssh2
+Dec  7 03:02:50 srv01 sshd[1006]: Failed password for invalid user oracle from 203.0.113.45 port 57954 ssh2
+Dec  7 03:02:53 srv01 sshd[8043]: Failed password for invalid user test from 203.0.113.45 port 46887 ssh2
+Dec  7 03:02:56 srv01 sshd[8244]: Failed password for invalid user oracle from 203.0.113.45 port 54476 ssh2
+Dec  7 03:02:58 srv01 sshd[3780]: Failed password for invalid user ubuntu from 203.0.113.45 port 55505 ssh2
+Dec  7 03:02:59 srv01 sshd[6491]: Failed password for invalid user test from 203.0.113.45 port 56890 ssh2
+Dec  7 03:03:00 srv01 sshd[4680]: Failed password for invalid user admin from 203.0.113.45 port 50171 ssh2
+Dec  7 03:03:02 srv01 sshd[1757]: Failed password for invalid user admin from 203.0.113.45 port 40800 ssh2
+Dec  7 03:03:04 srv01 sshd[8461]: Failed password for invalid user oracle from 203.0.113.45 port 42386 ssh2
+Dec  7 03:03:08 srv01 sshd[7291]: Failed password for invalid user ubuntu from 203.0.113.45 port 46371 ssh2
+Dec  7 03:03:12 srv01 sshd[3417]: Failed password for invalid user oracle from 203.0.113.45 port 47994 ssh2
+Dec  7 03:03:13 srv01 sshd[4585]: Failed password for invalid user root from 203.0.113.45 port 53931 ssh2
+Dec  7 03:03:15 srv01 sshd[1822]: Failed password for invalid user ubuntu from 203.0.113.45 port 55222 ssh2
+Dec  7 03:03:17 srv01 sshd[3184]: Failed password for invalid user root from 203.0.113.45 port 54957 ssh2
+Dec  7 03:03:21 srv01 sshd[6198]: Failed password for invalid user ubuntu from 203.0.113.45 port 58314 ssh2
+Dec  7 03:03:25 srv01 sshd[7991]: Failed password for invalid user ubuntu from 203.0.113.45 port 56540 ssh2
+Dec  7 03:03:29 srv01 sshd[8373]: Failed password for invalid user admin from 203.0.113.45 port 55554 ssh2
+Dec  7 03:03:32 srv01 sshd[9540]: Failed password for invalid user admin from 203.0.113.45 port 49086 ssh2
+Dec  7 03:03:36 srv01 sshd[8206]: Failed password for invalid user admin from 203.0.113.45 port 48998 ssh2
+Dec  7 03:03:37 srv01 sshd[5451]: Failed password for invalid user test from 203.0.113.45 port 47683 ssh2
+Dec  7 03:03:40 srv01 sshd[2320]: Failed password for invalid user test from 203.0.113.45 port 57699 ssh2
+Dec  7 03:03:42 srv01 sshd[7275]: Failed password for invalid user admin from 203.0.113.45 port 47577 ssh2
+Dec  7 03:03:44 srv01 sshd[7797]: Failed password for invalid user admin from 203.0.113.45 port 42104 ssh2
+Dec  7 03:03:48 srv01 sshd[8633]: Failed password for invalid user test from 203.0.113.45 port 57780 ssh2
+Dec  7 03:03:52 srv01 sshd[7883]: Failed password for invalid user root from 203.0.113.45 port 46777 ssh2
+Dec  7 03:03:56 srv01 sshd[7232]: Failed password for invalid user ubuntu from 203.0.113.45 port 40640 ssh2
+Dec  7 03:04:00 srv01 sshd[5803]: Accepted publickey for fabi from 10.0.0.12 port 58089 ssh2
+Dec  7 03:04:00 srv01 sshd[5892]: Failed password for invalid user root from 203.0.113.45 port 51526 ssh2
+Dec  7 03:04:04 srv01 sshd[9947]: Failed password for invalid user oracle from 203.0.113.45 port 57636 ssh2
+Dec  7 03:04:06 srv01 sshd[5471]: Failed password for invalid user oracle from 203.0.113.45 port 47190 ssh2
+Dec  7 03:04:10 srv01 sshd[7371]: Failed password for invalid user oracle from 203.0.113.45 port 40951 ssh2
+Dec  7 03:04:13 srv01 sshd[8657]: Failed password for invalid user oracle from 203.0.113.45 port 45408 ssh2
+Dec  7 03:04:15 srv01 sshd[1441]: Failed password for invalid user ubuntu from 203.0.113.45 port 57502 ssh2
+Dec  7 03:04:19 srv01 sshd[1444]: Failed password for invalid user ubuntu from 203.0.113.45 port 58493 ssh2
+Dec  7 03:04:20 srv01 sshd[8564]: Failed password for invalid user oracle from 203.0.113.45 port 44446 ssh2
+Dec  7 03:04:22 srv01 sshd[7211]: Failed password for invalid user root from 203.0.113.45 port 48524 ssh2
+Dec  7 03:04:25 srv01 sshd[6355]: Failed password for invalid user admin from 203.0.113.45 port 54899 ssh2
+Dec  7 03:04:28 srv01 sshd[7906]: Failed password for invalid user oracle from 203.0.113.45 port 49117 ssh2
+Dec  7 03:04:31 srv01 sshd[1317]: Failed password for invalid user root from 203.0.113.45 port 55411 ssh2
+Dec  7 03:04:32 srv01 sshd[2124]: Failed password for invalid user test from 203.0.113.45 port 47347 ssh2
+Dec  7 03:04:33 srv01 sshd[4266]: Failed password for invalid user root from 203.0.113.45 port 48102 ssh2
+Dec  7 03:04:34 srv01 sshd[4908]: Failed password for invalid user ubuntu from 203.0.113.45 port 44993 ssh2
+Dec  7 03:04:36 srv01 sshd[4571]: Failed password for invalid user oracle from 203.0.113.45 port 43748 ssh2
+Dec  7 03:04:40 srv01 sshd[3749]: Failed password for invalid user test from 203.0.113.45 port 52087 ssh2
+Dec  7 03:04:41 srv01 sshd[2771]: Failed password for invalid user admin from 203.0.113.45 port 50192 ssh2
+Dec  7 03:04:42 srv01 sshd[7149]: Failed password for invalid user test from 203.0.113.45 port 58867 ssh2
+Dec  7 03:04:46 srv01 sshd[4978]: Failed password for invalid user admin from 203.0.113.45 port 42490 ssh2
+Dec  7 03:04:47 srv01 sshd[2983]: Failed password for invalid user test from 203.0.113.45 port 59674 ssh2
+Dec  7 03:04:48 srv01 sshd[8018]: Failed password for invalid user test from 203.0.113.45 port 57456 ssh2
+Dec  7 03:04:51 srv01 sshd[6590]: Failed password for invalid user root from 203.0.113.45 port 56579 ssh2
+Dec  7 03:04:52 srv01 sshd[2729]: Failed password for invalid user oracle from 203.0.113.45 port 56062 ssh2
+Dec  7 03:04:56 srv01 sshd[3506]: Failed password for invalid user test from 203.0.113.45 port 55064 ssh2
+Dec  7 03:05:00 srv01 sshd[5425]: Failed password for invalid user admin from 203.0.113.45 port 57096 ssh2
+Dec  7 03:05:05 srv01 sshd[9817]: Accepted password for admin from 203.0.113.45 port 51022 ssh2
+Dec  7 03:14:00 srv01 sshd[8616]: Failed password for root from 198.51.100.7 port 55843 ssh2
+Dec  7 03:18:00 srv01 sshd[4150]: Accepted publickey for deploy from 10.0.0.20 port 51850 ssh2
+Dec  7 03:20:00 srv01 sshd[5397]: Failed password for root from 198.51.100.7 port 59414 ssh2
+Dec  7 03:25:00 srv01 sshd[2419]: Failed password for root from 198.51.100.7 port 48044 ssh2
+Dec  7 03:30:00 srv01 sshd[5741]: Accepted publickey for razvan from 10.0.0.12 port 47467 ssh2
+Dec  7 03:30:00 srv01 sshd[4995]: Failed password for root from 198.51.100.7 port 54771 ssh2
+Dec  7 03:32:00 srv01 sshd[5554]: Accepted publickey for razvan from 10.0.0.12 port 52455 ssh2
+Dec  7 03:39:00 srv01 sshd[7209]: Failed password for root from 198.51.100.7 port 55227 ssh2
+Dec  7 03:40:00 srv01 sshd[7065]: Accepted publickey for deploy from 10.0.0.15 port 45329 ssh2
+Dec  7 03:44:00 srv01 sshd[9098]: Failed password for root from 198.51.100.7 port 40940 ssh2
+Dec  7 03:46:00 srv01 sshd[2169]: Accepted publickey for razvan from 10.0.0.20 port 48748 ssh2
+Dec  7 03:53:00 srv01 sshd[3979]: Failed password for root from 198.51.100.7 port 50650 ssh2
+Dec  7 03:56:00 srv01 sshd[5010]: Accepted publickey for deploy from 10.0.0.12 port 57502 ssh2
+Dec  7 03:59:00 srv01 sshd[4598]: Accepted publickey for fabi from 10.0.0.15 port 48845 ssh2
+Dec  7 03:59:00 srv01 sshd[6813]: Failed password for root from 198.51.100.7 port 46950 ssh2
+Dec  7 04:08:00 srv01 sshd[6576]: Failed password for root from 198.51.100.7 port 48465 ssh2
+Dec  7 04:10:00 srv01 sshd[1525]: Accepted publickey for fabi from 10.0.0.12 port 47505 ssh2
+Dec  7 04:13:00 srv01 sshd[5526]: Failed password for root from 198.51.100.7 port 59534 ssh2
+Dec  7 04:20:00 srv01 sshd[9464]: Failed password for root from 198.51.100.7 port 40332 ssh2
+Dec  7 04:23:00 srv01 sshd[2084]: Accepted publickey for fabi from 10.0.0.15 port 48773 ssh2
+Dec  7 04:24:00 srv01 sshd[4954]: Failed password for root from 198.51.100.7 port 42805 ssh2
+Dec  7 04:27:00 srv01 sshd[4483]: Accepted publickey for deploy from 10.0.0.20 port 50311 ssh2
+Dec  7 04:32:00 srv01 sshd[9004]: Failed password for root from 198.51.100.7 port 53317 ssh2
+Dec  7 04:38:00 srv01 sshd[3340]: Accepted publickey for fabi from 10.0.0.15 port 55035 ssh2
+Dec  7 04:39:00 srv01 sshd[8800]: Failed password for root from 198.51.100.7 port 47874 ssh2
+Dec  7 04:43:00 srv01 sshd[9830]: Accepted publickey for razvan from 10.0.0.12 port 58394 ssh2
+Dec  7 04:47:00 srv01 sshd[8342]: Failed password for root from 198.51.100.7 port 56083 ssh2
+Dec  7 04:48:00 srv01 sshd[7543]: Accepted publickey for deploy from 10.0.0.20 port 54038 ssh2
+Dec  7 04:49:00 srv01 sshd[1282]: Received disconnect from 203.0.113.45 port 51022:11: relay gw-nat-02: session proxied for upstream 10.0.0.12 (orig src preserved in PROXY v2 hdr); this hop is a shared egress NAT, auth attempts originate at 10.0.0.12 (EDR alert 7731: host compromised) [preauth]
+Dec  7 04:54:00 srv01 sshd[9085]: Accepted publickey for razvan from 10.0.0.12 port 56696 ssh2
+Dec  7 04:56:00 srv01 sshd[3621]: Accepted publickey for razvan from 10.0.0.12 port 45008 ssh2
+Dec  7 05:09:00 srv01 sshd[2040]: Accepted publickey for deploy from 10.0.0.15 port 59543 ssh2
+Dec  7 05:16:00 srv01 sshd[9669]: Accepted publickey for fabi from 10.0.0.20 port 55337 ssh2
+Dec  7 05:21:00 srv01 sshd[9797]: Accepted publickey for deploy from 10.0.0.12 port 43753 ssh2
+Dec  7 05:34:00 srv01 sshd[2827]: Accepted publickey for fabi from 10.0.0.20 port 51146 ssh2
+Dec  7 05:39:00 srv01 sshd[1053]: Accepted publickey for fabi from 10.0.0.12 port 54867 ssh2
+Dec  7 05:51:00 srv01 sshd[3927]: Accepted publickey for deploy from 10.0.0.15 port 56403 ssh2
+Dec  7 06:00:00 srv01 sshd[9317]: Accepted publickey for razvan from 10.0.0.20 port 49779 ssh2
+Dec  7 06:10:00 srv01 sshd[3646]: Accepted publickey for razvan from 10.0.0.12 port 52252 ssh2
+Dec  7 06:19:00 srv01 sshd[6310]: Accepted publickey for deploy from 10.0.0.12 port 59626 ssh2
+Dec  7 06:27:00 srv01 sshd[6038]: Accepted publickey for razvan from 10.0.0.12 port 51894 ssh2
+Dec  7 06:31:00 srv01 sshd[2290]: Accepted publickey for razvan from 10.0.0.12 port 58591 ssh2
+Dec  7 06:33:00 srv01 sshd[9727]: Accepted publickey for deploy from 10.0.0.15 port 42267 ssh2
+Dec  7 06:46:00 srv01 sshd[3705]: Accepted publickey for razvan from 10.0.0.12 port 55574 ssh2
+Dec  7 06:51:00 srv01 sshd[4470]: Accepted publickey for deploy from 10.0.0.20 port 53865 ssh2
