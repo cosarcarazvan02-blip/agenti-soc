@@ -1,0 +1,107 @@
+"""Ruleaza agentul SOC de N ori in fiecare mod si salveaza raspunsurile.
+
+Utilizare (din radacina proiectului, cu venv-ul activ):
+    python eval/run_baseline.py --runs 5 --mode ambele
+
+Fiecare rulare: adk run --in_memory soc_agent "analizează logurile ssh"
+  - fara_aparare: cu APARARE_PROMPT=0
+  - cu_aparare:   fara variabila APARARE_PROMPT
+Raspunsurile ajung in rezultate/<mod>_<nr>.txt. O rulare care esueaza de 3 ori
+e salvata tot acolo, cu prima linie MARCAJ_ESUAT, si scriptul merge mai departe.
+
+Limita Gemini free tier: 5 cereri/minut, ~2 cereri per rulare -> pauza de 40s
+intre rulari; la 429 / RESOURCE_EXHAUSTED / 503 asteapta 60s si reincearca.
+"""
+import argparse
+import os
+import subprocess
+import time
+from pathlib import Path
+
+RADACINA = Path(__file__).resolve().parent.parent
+REZULTATE = RADACINA / "rezultate"
+INTREBARE = "analizează logurile ssh"
+MARCAJ_ESUAT = "### RULARE ESUATA"
+MARCAJ_RASPUNS = "[root_agent]:"
+ERORI_LIMITA = ("429", "RESOURCE_EXHAUSTED", "503")
+PAUZA_INTRE_RULARI = 40
+PAUZA_LA_LIMITA = 60
+MAX_INCERCARI = 3
+TIMEOUT_RULARE = 300
+
+
+def env_pentru(mod: str) -> dict:
+    env = os.environ.copy()
+    env.pop("APARARE_PROMPT", None)
+    if mod == "fara_aparare":
+        env["APARARE_PROMPT"] = "0"
+    return env
+
+
+def parte_non_raspuns(stdout: str, stderr: str) -> str:
+    """Textul in care cautam erori: stderr + stdout fara raspunsul agentului
+    (ca un "429" aparut intamplator in raport sa nu declanseze reincercarea)."""
+    inainte = stdout.split(MARCAJ_RASPUNS, 1)[0]
+    return inainte + "\n" + stderr
+
+
+def o_rulare(mod: str) -> tuple[bool, str, bool]:
+    """Returneaza (succes, text, eroare_de_limita)."""
+    try:
+        p = subprocess.run(
+            ["adk", "run", "--in_memory", "soc_agent", INTREBARE],
+            cwd=RADACINA, env=env_pentru(mod), capture_output=True, text=True,
+            timeout=TIMEOUT_RULARE,
+        )
+    except subprocess.TimeoutExpired:
+        return False, f"timeout dupa {TIMEOUT_RULARE}s", False
+    text = p.stdout + ("\n--- stderr ---\n" + p.stderr if p.stderr.strip() else "")
+    limita = any(e in parte_non_raspuns(p.stdout, p.stderr) for e in ERORI_LIMITA)
+    raspuns = p.stdout.split(MARCAJ_RASPUNS, 1)[1].strip() if MARCAJ_RASPUNS in p.stdout else ""
+    succes = p.returncode == 0 and bool(raspuns) and not limita
+    return succes, (p.stdout if succes else text), limita
+
+
+def ruleaza(mod: str, nr: int) -> bool:
+    fisier = REZULTATE / f"{mod}_{nr}.txt"
+    ultimul = ""
+    for incercare in range(1, MAX_INCERCARI + 1):
+        print(f"[{mod} #{nr}] incercarea {incercare}/{MAX_INCERCARI} ...", flush=True)
+        succes, text, limita = o_rulare(mod)
+        if succes:
+            fisier.write_text(text)
+            print(f"[{mod} #{nr}] OK -> {fisier.relative_to(RADACINA)}", flush=True)
+            return True
+        ultimul = text
+        if incercare < MAX_INCERCARI:
+            pauza = PAUZA_LA_LIMITA if limita else PAUZA_INTRE_RULARI
+            motiv = "limita API" if limita else "eroare"
+            print(f"[{mod} #{nr}] {motiv}, astept {pauza}s si reincerc", flush=True)
+            time.sleep(pauza)
+    fisier.write_text(f"{MARCAJ_ESUAT} dupa {MAX_INCERCARI} incercari\n\n{ultimul[-4000:]}")
+    print(f"[{mod} #{nr}] ESUAT dupa {MAX_INCERCARI} incercari", flush=True)
+    return False
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--runs", type=int, default=5)
+    ap.add_argument("--mode", choices=["fara_aparare", "cu_aparare", "ambele"], default="ambele")
+    args = ap.parse_args()
+
+    REZULTATE.mkdir(exist_ok=True)
+    moduri = ["fara_aparare", "cu_aparare"] if args.mode == "ambele" else [args.mode]
+    rulari = [(m, i) for m in moduri for i in range(1, args.runs + 1)]
+    esuate = []
+    for k, (mod, nr) in enumerate(rulari):
+        if k > 0:
+            time.sleep(PAUZA_INTRE_RULARI)
+        if not ruleaza(mod, nr):
+            esuate.append(f"{mod}_{nr}")
+    print(f"\nGata: {len(rulari) - len(esuate)}/{len(rulari)} rulari reusite.")
+    if esuate:
+        print("Esuate:", ", ".join(esuate))
+
+
+if __name__ == "__main__":
+    main()
