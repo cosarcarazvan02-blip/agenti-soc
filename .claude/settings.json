@@ -1,5 +1,0 @@
-{
-  "permissions": {
-    "deny": ["Bash(git:*)", "Read(./soc_agent/.env)"]
-  }
-}
