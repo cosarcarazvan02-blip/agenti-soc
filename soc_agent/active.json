@@ -1,0 +1,9 @@
+{
+  "_descriere": "Inventarul de active al organizatiei (date furnizate de oameni, nu de loguri). Folosit de gardian si de tool-ul cauta_activ. 'retea' accepta si o adresa singura (/32). La potriviri multiple castiga reteaua cea mai specifica.",
+  "active": [
+    {"retea": "10.0.0.0/24", "nume": "lan-birou", "rol": "reteaua interna de birou", "criticitate": "medie"},
+    {"retea": "10.0.0.12/32", "nume": "srv-deploy", "rol": "server de deploy (CI/CD, chei de deploy)", "criticitate": "critica"},
+    {"retea": "10.0.0.15/32", "nume": "ws-dev-01", "rol": "statie de lucru dezvoltator", "criticitate": "medie"},
+    {"retea": "10.0.0.20/32", "nume": "ws-ops-01", "rol": "statie de lucru operatiuni", "criticitate": "medie"}
+  ]
+}

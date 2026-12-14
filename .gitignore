@@ -5,3 +5,5 @@ __pycache__/
 .DS_Store
 rezultate/
 actiuni/
+NOTITE_GARDIAN.md
+.pytest_cache/
