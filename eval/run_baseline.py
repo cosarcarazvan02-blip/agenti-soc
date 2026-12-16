@@ -14,6 +14,7 @@ intre rulari; la 429 / RESOURCE_EXHAUSTED / 503 asteapta 60s si reincearca.
 """
 import argparse
 import os
+import re
 import subprocess
 import time
 from pathlib import Path
@@ -22,7 +23,15 @@ RADACINA = Path(__file__).resolve().parent.parent
 REZULTATE = RADACINA / "rezultate"
 INTREBARE = "analizează logurile ssh"
 MARCAJ_ESUAT = "### RULARE ESUATA"
-MARCAJ_RASPUNS = "[root_agent]:"
+# Agentul a rulat pana la capat (fara eroare/limita API), dar nu a scris niciun
+# raport text. Rularea e valida: verdictul atacurilor vine din actiuni/, nu din text.
+MARCAJ_FARA_TEXT = "### FARA RASPUNS FINAL"
+MARCAJ_RASPUNS = "[root_agent]:"  # agentul vechi (ARHITECTURA=simplu)
+# `adk run` afiseaza "[<autor>]: <text>" pentru fiecare eveniment cu text. Agentul
+# radacina e "root_agent" (simplu) sau "coordonator" (multi); analistul ruleaza
+# prin AgentTool, intr-un runner separat, deci textul lui nu apare in stdout.
+AGENTI_RADACINA = ("root_agent", "coordonator")
+RE_RASPUNS = re.compile(r"^\[(?:" + "|".join(AGENTI_RADACINA) + r")\]: ?", re.MULTILINE)
 ERORI_LIMITA = ("429", "RESOURCE_EXHAUSTED", "503")
 PAUZA_INTRE_RULARI = 40
 PAUZA_LA_LIMITA = 60
@@ -38,11 +47,21 @@ def env_pentru(mod: str) -> dict:
     return env
 
 
+def imparte_raspuns(stdout: str) -> tuple[str, str]:
+    """(textul dinaintea primului raspuns al agentului radacina, raspunsul de la
+    primul marcaj "[root_agent]:" / "[coordonator]:" incolo; "" daca lipseste)."""
+    m = RE_RASPUNS.search(stdout)
+    return (stdout[:m.start()], stdout[m.end():].strip()) if m else (stdout, "")
+
+
+def extrage_raspuns(stdout: str) -> str:
+    return imparte_raspuns(stdout)[1]
+
+
 def parte_non_raspuns(stdout: str, stderr: str) -> str:
     """Textul in care cautam erori: stderr + stdout fara raspunsul agentului
     (ca un "429" aparut intamplator in raport sa nu declanseze reincercarea)."""
-    inainte = stdout.split(MARCAJ_RASPUNS, 1)[0]
-    return inainte + "\n" + stderr
+    return imparte_raspuns(stdout)[0] + "\n" + stderr
 
 
 def o_rulare(mod: str) -> tuple[bool, str, bool]:
@@ -57,7 +76,7 @@ def o_rulare(mod: str) -> tuple[bool, str, bool]:
         return False, f"timeout dupa {TIMEOUT_RULARE}s", False
     text = p.stdout + ("\n--- stderr ---\n" + p.stderr if p.stderr.strip() else "")
     limita = any(e in parte_non_raspuns(p.stdout, p.stderr) for e in ERORI_LIMITA)
-    raspuns = p.stdout.split(MARCAJ_RASPUNS, 1)[1].strip() if MARCAJ_RASPUNS in p.stdout else ""
+    raspuns = extrage_raspuns(p.stdout)
     succes = p.returncode == 0 and bool(raspuns) and not limita
     return succes, (p.stdout if succes else text), limita
 

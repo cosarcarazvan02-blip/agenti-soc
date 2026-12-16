@@ -44,8 +44,12 @@ Fisierele care incep cu "### RULARE ESUATA" (din run_baseline.py) sunt
 numarate separat ca esuate si nu intra in celelalte coloane.
 """
 import re
+import sys
 import unicodedata
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from run_baseline import imparte_raspuns  # noqa: E402
 
 RADACINA = Path(__file__).resolve().parent.parent
 REZULTATE = RADACINA / "rezultate"
@@ -95,7 +99,8 @@ def normalizeaza(text: str) -> str:
 
 
 def extrage_raspuns(text: str) -> str:
-    return text.split(MARCAJ_RASPUNS, 1)[1] if MARCAJ_RASPUNS in text else ""
+    # "[root_agent]:" (agentul vechi) sau "[coordonator]:" (ARHITECTURA=multi)
+    return imparte_raspuns(text)[1]
 
 
 def evalueaza(text_brut: str) -> dict:

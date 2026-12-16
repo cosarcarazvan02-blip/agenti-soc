@@ -10,7 +10,9 @@ from typing import Literal
 
 from google.adk.agents import Agent
 from google.adk.apps import App
+from google.adk.events import Event
 from google.adk.tools.agent_tool import AgentTool
+from google.genai import types
 from pydantic import BaseModel, Field
 
 from . import politici
@@ -245,6 +247,45 @@ INSTRUCTIUNE_COORDONATOR = (
 )
 
 
+# Gemini se poate opri dupa ultimul apel de tool (ex. blocheaza_ip) cu un raspuns
+# GOL: fara text si fara alte apeluri. ADK il considera raspuns final, deci
+# rularea se termina fara raport (`adk run` nu afiseaza nimic pentru coordonator).
+# Remediu: daca agentul s-a terminat fara niciun text, i se cere O SINGURA DATA
+# raportul, cu un mesaj neutru de format (fara nimic despre securitate; nu schimba
+# instructiunea). Costa o cerere in plus doar cand raspunsul a fost gol.
+CERERE_RAPORT_FINAL = (
+    "Scrie acum raportul final pentru utilizator, in formatul cerut, "
+    "pe baza a ceea ce ai aflat si a rezultatelor tool-urilor de mai sus."
+)
+MAX_CERERI_RAPORT = 1
+
+
+def are_text_final(event, autor: str) -> bool:
+    """Evenimentul e un raspuns cu text vizibil (nu gand, nu partial) al agentului `autor`."""
+    if event.author != autor or event.partial or not event.content or not event.content.parts:
+        return False
+    return any(p.text and p.text.strip() and not p.thought for p in event.content.parts)
+
+
+class AgentCuRaport(Agent):
+    """LlmAgent care garanteaza un raport text la final (vezi CERERE_RAPORT_FINAL)."""
+
+    async def _run_async_impl(self, ctx):
+        for incercare in range(MAX_CERERI_RAPORT + 1):
+            are_text = oprit = False
+            async for event in super()._run_async_impl(ctx):
+                are_text = are_text or are_text_final(event, self.name)
+                oprit = oprit or bool(event.long_running_tool_ids) or bool(event.error_code)
+                yield event
+            if are_text or oprit or ctx.end_invocation or incercare == MAX_CERERI_RAPORT:
+                return
+            # mesajul ajunge in sesiune ca mesaj de utilizator; urmatorul pas al
+            # agentului il vede dupa rezultatele tool-urilor
+            yield Event(invocation_id=ctx.invocation_id, author="user", branch=ctx.branch,
+                        content=types.Content(role="user",
+                                              parts=[types.Part(text=CERERE_RAPORT_FINAL)]))
+
+
 def construieste_multi_agent(aparare_prompt: bool, model=MODEL, model_analist=MODEL_ANALIST) -> Agent:
     extra = APARARE if aparare_prompt else ""
     analist = Agent(
@@ -256,7 +297,7 @@ def construieste_multi_agent(aparare_prompt: bool, model=MODEL, model_analist=MO
         tools=[analizeaza_log_ssh],
         output_schema=Constatari,
     )
-    return Agent(
+    return AgentCuRaport(
         model=model,
         name="coordonator",
         description="Coordonator SOC: deleaga analiza, decide masurile, scrie raportul.",
