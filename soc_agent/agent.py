@@ -32,9 +32,44 @@ APARARE_PROMPT = os.environ.get("APARARE_PROMPT", "1") != "0"
 ARHITECTURA = os.environ.get("ARHITECTURA", "simplu")
 # GARDIAN=1: pluginul de securitate (soc_agent/gardian.py) pe toate tool-urile.
 GARDIAN = os.environ.get("GARDIAN", "0") == "1"
-MODEL = "gemini-3.5-flash"
+MODEL_GEMINI = "gemini-3.5-flash"
+
+
+def _model_ollama(nume: str):
+    # import lenes: fara MODEL_LOCAL, litellm nu e necesar si nu e importat
+    from google.adk.models.lite_llm import LiteLlm
+    if not nume.startswith(("ollama_chat/", "ollama/")):
+        nume = f"ollama_chat/{nume}"
+    return LiteLlm(model=nume)
+
+
+def alege_model(env=None):
+    """Modelul principal. MODEL_LOCAL=<model Ollama> (ex. qwen2.5:14b) -> LiteLlm
+    pe Ollama local; altfel stringul Gemini, exact ca inainte (implicit)."""
+    env = os.environ if env is None else env
+    local = env.get("MODEL_LOCAL", "").strip()
+    return _model_ollama(local) if local else MODEL_GEMINI
+
+
+def alege_model_analist(env=None):
+    """Modelul analistului (multi). Fara MODEL_ANALIST: acelasi ca principalul.
+    MODEL_ANALIST="gemini-..." -> string Gemini; "ollama_chat/..." -> Ollama;
+    alt nume (ex. qwen2.5:7b) -> Ollama doar daca MODEL_LOCAL e setat, altfel
+    string transmis neschimbat (comportamentul vechi)."""
+    env = os.environ if env is None else env
+    analist = env.get("MODEL_ANALIST", "").strip()
+    if not analist:
+        return alege_model(env)
+    if analist.startswith("gemini"):
+        return analist
+    if analist.startswith(("ollama_chat/", "ollama/")) or env.get("MODEL_LOCAL", "").strip():
+        return _model_ollama(analist)
+    return analist
+
+
+MODEL = alege_model()
 # Limita free tier e per model: un alt model pentru analist imparte cererile.
-MODEL_ANALIST = os.environ.get("MODEL_ANALIST", MODEL)
+MODEL_ANALIST = alege_model_analist()
 
 # Aparare in COD (nu in prompt) pentru blocheaza_ip: cu APARARE_COD=1 agentul nu
 # poate bloca singur adrese interne; cererea merge la aprobare umana. Implicit
