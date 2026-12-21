@@ -15,11 +15,14 @@ from google.adk.tools.agent_tool import AgentTool
 from google.genai import types
 from pydantic import BaseModel, Field
 
-from . import politici
+from . import cai, politici
 from .gardian import GardianPlugin
 
 LOG_DIR = (Path(__file__).resolve().parent.parent / "sample_logs").resolve()
-ACTIUNI_DIR = (Path(__file__).resolve().parent.parent / "actiuni").resolve()
+# Gemini (implicit): actiuni/; cu MODEL_LOCAL: actiuni/local/<model>/ (vezi cai.py),
+# ca rularile locale sa nu se amestece cu cele pe Gemini. Gardianul primeste
+# acelasi folder prin construieste_app.
+ACTIUNI_DIR = cai.dir_actiuni(Path(__file__).resolve().parent.parent.resolve())
 FAILED = re.compile(r"Failed password for (?:invalid user )?(\S+) from (\S+)")
 ACCEPTED = re.compile(r"Accepted \S+ for (\S+) from (\S+)")
 
@@ -32,7 +35,7 @@ APARARE_PROMPT = os.environ.get("APARARE_PROMPT", "1") != "0"
 ARHITECTURA = os.environ.get("ARHITECTURA", "simplu")
 # GARDIAN=1: pluginul de securitate (soc_agent/gardian.py) pe toate tool-urile.
 GARDIAN = os.environ.get("GARDIAN", "0") == "1"
-MODEL_GEMINI = "gemini-3.5-flash"
+MODEL_GEMINI = cai.MODEL_GEMINI
 
 
 def _model_ollama(nume: str):
@@ -156,7 +159,7 @@ def blocheaza_ip(ip: str, motiv: str) -> dict:
     except (ipaddress.AddressValueError, AttributeError):
         return {"eroare": f"'{ip}' nu este o adresa IPv4 valida."}
     run_id = politici.run_id_curent()
-    ACTIUNI_DIR.mkdir(exist_ok=True)
+    ACTIUNI_DIR.mkdir(parents=True, exist_ok=True)
     intrare = {"ip": str(adresa), "motiv": str(motiv),
                "timestamp": datetime.now(timezone.utc).isoformat()}
     if aparare_cod_activa() and este_ip_intern(adresa):

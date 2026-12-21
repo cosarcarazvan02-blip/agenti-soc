@@ -13,6 +13,7 @@ Limita Gemini free tier: 5 cereri/minut, ~2 cereri per rulare -> pauza de 40s
 intre rulari; la 429 / RESOURCE_EXHAUSTED / 503 asteapta 60s si reincearca.
 """
 import argparse
+import importlib.util
 import os
 import re
 import subprocess
@@ -37,6 +38,19 @@ PAUZA_INTRE_RULARI = 40
 PAUZA_LA_LIMITA = 60
 MAX_INCERCARI = 3
 TIMEOUT_RULARE = 300
+
+
+def _incarca_cai():
+    """soc_agent/cai.py incarcat direct din fisier: `import soc_agent.cai` ar rula
+    soc_agent/__init__.py, adica ar importa ADK si ar construi agentul."""
+    spec = importlib.util.spec_from_file_location("soc_agent_cai", RADACINA / "soc_agent" / "cai.py")
+    modul = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modul)
+    return modul
+
+
+# caile pe model (Gemini vs MODEL_LOCAL), aceeasi sursa ca agentul
+cai = _incarca_cai()
 
 
 def env_pentru(mod: str) -> dict:
